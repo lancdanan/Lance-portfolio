@@ -8,7 +8,7 @@ export const profile = {
   school: 'Gordon College',
   email: 'lancdanan@gmail.com',
   github: 'https://github.com/lancdanan',
-  Facebook: 'https://www.facebook.com/ashinkage/',
+  facebook: 'https://www.facebook.com/ashinkage/',
 }
 
 export const skills = [

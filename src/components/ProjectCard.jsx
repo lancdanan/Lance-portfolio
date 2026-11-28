@@ -16,7 +16,7 @@ export default function ProjectCard({ project }) {
         >
           {title}
         </div>
-      ) : (
+      ) : ( 
         <img
           src={image}
           alt={alt}

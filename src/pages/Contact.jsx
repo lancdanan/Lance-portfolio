@@ -5,6 +5,7 @@ import { profile } from '../data/profile.js'
 
 const emptyForm = { name: '', email: '', message: '' }
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const FORM_ENDPOINT = 'https://formspree.io/f/meagwkln'
 
 function validate(form) {
   const errors = {}
@@ -40,6 +41,7 @@ export default function Contact() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState(null)
+  const [sending, setSending] = useState(false)
 
   const inputClass = (field) =>
     `mt-1 w-full rounded-md bg-paper px-3 py-2 ${
@@ -53,27 +55,41 @@ export default function Contact() {
     setForm({ ...form, [event.target.name]: event.target.value })
   }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    const found = validate(form)
-    setErrors(found)
+  const handleSubmit = async (event) => {
+  event.preventDefault()
+  const found = validate(form)
+  setErrors(found)
 
-    if (Object.keys(found).length > 0) {
-      setStatus({ type: 'error', text: 'Please fix the fields marked below.' })
-      return
-    }
-
-    const subject = encodeURIComponent(`Portfolio message from ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-    setStatus({
-      type: 'success',
-      text: `Your email app should open with the message ready to send. If it doesn't, email me directly at ${profile.email}.`,
-    })
-    setForm(emptyForm)
+  if (Object.keys(found).length > 0) {
+    setStatus({ type: 'error', text: 'Please fix the fields marked below.' })
+    return
   }
 
+  setSending(true)
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(form),
+    })
+
+    if (response.ok) {
+      setStatus({ type: 'success', text: 'Message sent. Thank you, I will reply soon.' })
+      setForm(emptyForm)
+    } else {
+      throw new Error('Request failed')
+    }
+  } catch {
+    setStatus({
+      type: 'error',
+      text: `The message could not be sent. Please try again, or email me at ${profile.email}.`,
+    })
+  } finally {
+    setSending(false)
+  }
+}
   return (
+
     <Container className="py-12 md:py-16">
       <h1 className="text-4xl font-bold sm:text-5xl">Contact</h1>
       <p className="mt-4 max-w-prose">
@@ -100,11 +116,11 @@ export default function Contact() {
                 </a>
               </li>
             )}
-            {profile.linkedin && (
+            {profile.facebook && (
               <li>
-                LinkedIn:{' '}
-                <a className={linkClass} href={profile.linkedin}>
-                  {profile.linkedin.replace('https://', '')}
+                Facebook:{' '}
+                <a className={linkClass} href={profile.facebook}>
+                  {profile.facebook.replace('https://', '')}
                 </a>
               </li>
             )}
@@ -165,9 +181,10 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="rounded-md border-2 border-ink bg-ink px-5 py-3 font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+            disabled={sending}
+            className="rounded-md border-2 border-ink bg-ink px-5 py-3 font-semibold text-paper transition-colors hover:bg-paper hover:text-ink disabled:opacity-60"
           >
-            Send message
+            {sending ? 'Sending...' : 'Send message'}
           </button>
         </form>
       </div>

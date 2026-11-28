@@ -24,10 +24,10 @@ export default function Footer() {
               </a>
             </li>
           )}
-          {profile.linkedin && (
+          {profile.facebook && (
             <li>
-              <a className={linkClass} href={profile.linkedin}>
-                LinkedIn
+              <a className={linkClass} href={profile.facebook}>
+                Facebook
               </a>
             </li>
           )}
