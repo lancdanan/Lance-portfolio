@@ -17,7 +17,7 @@ function validate(form) {
   return errors
 }
 
-const linkClass = 'font-semibold text-brand underline-offset-4 hover:underline'
+const linkClass = 'font-semibold underline underline-offset-4 hover:no-underline'
 
 function Field({ id, label, error, children }) {
   return (
@@ -27,8 +27,8 @@ function Field({ id, label, error, children }) {
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-red-700">
-          {error}
+        <p id={`${id}-error`} className="mt-1 font-semibold">
+          Error: {error}
         </p>
       )}
     </div>
@@ -42,8 +42,8 @@ export default function Contact() {
   const [status, setStatus] = useState(null)
 
   const inputClass = (field) =>
-    `mt-1 w-full rounded-md border bg-white px-3 py-2 ${
-      errors[field] ? 'border-red-700' : 'border-line'
+    `mt-1 w-full rounded-md bg-paper px-3 py-2 ${
+      errors[field] ? 'border-4 border-ink' : 'border-2 border-ink'
     }`
 
   const describe = (field) =>
@@ -76,7 +76,7 @@ export default function Contact() {
   return (
     <Container className="py-12 md:py-16">
       <h1 className="text-4xl font-bold sm:text-5xl">Contact</h1>
-      <p className="mt-4 max-w-prose text-muted">
+      <p className="mt-4 max-w-prose">
         Have a project, a question, or an opportunity? Send me a message.
       </p>
 
@@ -117,13 +117,11 @@ export default function Contact() {
           {status && (
             <p
               role={status.type === 'error' ? 'alert' : 'status'}
-              className={`rounded-md border p-3 font-semibold ${
-                status.type === 'error'
-                  ? 'border-red-700 bg-red-50 text-red-800'
-                  : 'border-accent bg-accent/10 text-accent'
+              className={`rounded-md border-2 border-ink p-3 font-semibold ${
+                status.type === 'error' ? 'bg-paper' : 'bg-ink text-paper'
               }`}
             >
-              {status.text}
+              {status.type === 'error' ? `Error: ${status.text}` : status.text}
             </p>
           )}
 
@@ -167,7 +165,7 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="rounded-md border-2 border-ink bg-ink px-5 py-3 font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
           >
             Send message
           </button>

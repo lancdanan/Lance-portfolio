@@ -9,7 +9,7 @@ export default function Projects() {
   return (
     <Container className="py-12 md:py-16">
       <h1 className="text-4xl font-bold sm:text-5xl">Projects</h1>
-      <p className="mt-4 max-w-prose text-muted">
+      <p className="mt-4 max-w-prose">
         Systems I built for my IT courses at Gordon College.
       </p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2">

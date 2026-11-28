@@ -12,20 +12,18 @@ const links = [
 
 const linkClass = ({ isActive }) =>
   `block rounded-md px-3 py-2 font-semibold transition-colors ${
-    isActive
-      ? 'bg-brand text-white'
-      : 'text-ink hover:bg-brand/10 hover:text-brand'
+    isActive ? 'bg-ink text-paper' : 'text-ink hover:bg-ink hover:text-paper'
   }`
 
 export default function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper">
       <Container className="flex h-16 items-center justify-between">
         <Link
           to="/"
-          className="font-display text-xl font-bold text-ink"
+          className="font-display text-xl font-bold"
           onClick={() => setOpen(false)}
         >
           {profile.name}
@@ -45,7 +43,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="rounded-md border border-line px-3 py-2 font-semibold md:hidden"
+          className="rounded-md border-2 border-ink px-3 py-2 font-semibold md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
@@ -58,7 +56,7 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="border-t border-line bg-paper md:hidden"
+          className="border-t-2 border-ink bg-paper md:hidden"
         >
           <Container>
             <ul className="space-y-1 py-3">

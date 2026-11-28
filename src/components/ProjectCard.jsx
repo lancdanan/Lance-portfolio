@@ -1,18 +1,18 @@
 import { useState } from 'react'
 
-const linkClass = 'font-semibold text-brand underline-offset-4 hover:underline'
+const linkClass = 'font-semibold underline underline-offset-4 hover:no-underline'
 
 export default function ProjectCard({ project }) {
   const [imageFailed, setImageFailed] = useState(false)
   const { title, description, tech, image, alt, repo, demo } = project
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+    <article className="flex flex-col overflow-hidden rounded-lg border-2 border-ink bg-ink text-paper">
       {imageFailed ? (
         <div
           role="img"
           aria-label={alt}
-          className="flex aspect-video items-center justify-center bg-brand/10 p-4 text-center font-display text-lg font-semibold text-brand"
+          className="flex aspect-video items-center justify-center bg-paper p-4 text-center font-display text-lg font-semibold text-ink"
         >
           {title}
         </div>
@@ -22,18 +22,18 @@ export default function ProjectCard({ project }) {
           alt={alt}
           loading="lazy"
           onError={() => setImageFailed(true)}
-          className="aspect-video w-full border-b border-line object-cover"
+          className="aspect-video w-full border-b-2 border-paper object-cover"
         />
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <h3 className="text-xl font-bold">{title}</h3>
-        <p className="text-muted">{description}</p>
+        <p>{description}</p>
         <ul className="flex flex-wrap gap-2" aria-label="Technologies used">
           {tech.map((item) => (
             <li
               key={item}
-              className="rounded-md bg-accent/10 px-2 py-0.5 text-sm font-semibold text-accent"
+              className="rounded-md border border-paper px-2 py-0.5 text-sm font-semibold"
             >
               {item}
             </li>

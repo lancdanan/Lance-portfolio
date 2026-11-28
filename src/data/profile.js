@@ -3,6 +3,8 @@
 export const profile = {
   name: 'Lance Danan',
   title: 'Frontend Developer',
+  photo: '/images/suit.jpg',
+  photoAlt: 'Portrait of Lance Danan',
   school: 'Gordon College',
   email: 'lancdanan@gmail.com',
   github: 'https://github.com/lancdanan',

@@ -1,13 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f5f7fa;
-  --color-ink: #101828;
-  --color-muted: #475467;
-  --color-line: #d5dae3;
-  --color-brand: #3730a3;
-  --color-brand-dark: #2b2580;
-  --color-accent: #0f766e;
+  --color-paper: #d4cccb;
+  --color-ink: #521218;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-sans: "Source Sans 3", system-ui, sans-serif;
 }
@@ -33,7 +28,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
   }
 
